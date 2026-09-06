@@ -138,7 +138,8 @@ function TrustStrip() {
 
 function UseCases() {
   const [featured, ...rest] = USE_CASES;
-  if (!featured || rest.length < 2) return null;
+  const [second, third] = rest;
+  if (!featured || !second || !third) return null;
   return (
     <section className="container-page py-20">
       <Reveal>
@@ -192,15 +193,15 @@ function UseCases() {
                 className="w-full border-b border-hairline"
               />
               <div className="p-6">
-                <h3 className="text-lg font-semibold">{rest[0].title}</h3>
-                <p className="mt-2 text-sm/6 text-ink-soft">{rest[0].body}</p>
+                <h3 className="text-lg font-semibold">{second.title}</h3>
+                <p className="mt-2 text-sm/6 text-ink-soft">{second.body}</p>
               </div>
             </article>
           </Reveal>
           <Reveal delay={0.1}>
             <article className="hairline-card h-full p-6">
-              <h3 className="text-lg font-semibold">{rest[1].title}</h3>
-              <p className="mt-2 text-sm/6 text-ink-soft">{rest[1].body}</p>
+              <h3 className="text-lg font-semibold">{third.title}</h3>
+              <p className="mt-2 text-sm/6 text-ink-soft">{third.body}</p>
             </article>
           </Reveal>
         </div>
