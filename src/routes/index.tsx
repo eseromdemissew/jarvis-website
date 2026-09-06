@@ -138,6 +138,7 @@ function TrustStrip() {
 
 function UseCases() {
   const [featured, ...rest] = USE_CASES;
+  if (!featured || rest.length < 2) return null;
   return (
     <section className="container-page py-20">
       <Reveal>

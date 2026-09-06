@@ -62,7 +62,7 @@ export const PRODUCT_PAGES: ProductPage[] = [
       { title: "Repo aware", body: "Reads the working tree, respects .gitignore, proposes patches." },
       { title: "Approvals", body: "Irreversible steps prompt unless you pass an explicit allow-list." },
       { title: "CI friendly", body: "Token auth, no interactive prompts, deterministic exit codes." },
-      { title: "Local models", value: "", body: "Point the CLI at a local model for air-gapped work." },
+      { title: "Local models", body: "Point the CLI at a local model for air-gapped work." },
     ],
     spec: [
       { label: "Install", value: "npm i -g @jarvis/cli" },
