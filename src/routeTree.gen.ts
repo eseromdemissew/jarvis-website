@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as EnterpriseRouteImport } from './routes/enterprise'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as TryRouteImport } from './routes/try'
+import { Route as CustomersIndexRouteImport } from './routes/customers/index'
+import { Route as CustomersSlugRouteImport } from './routes/customers/$slug'
+import { Route as ProductIndexRouteImport } from './routes/product/index'
+import { Route as ProductSlugRouteImport } from './routes/product/$slug'
+import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnterpriseRoute = EnterpriseRouteImport.update({
+  id: '/enterprise',
+  path: '/enterprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TryRoute = TryRouteImport.update({
+  id: '/try',
+  path: '/try',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomersIndexRoute = CustomersIndexRouteImport.update({
+  id: '/customers/',
+  path: '/customers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomersSlugRoute = CustomersSlugRouteImport.update({
+  id: '/customers/$slug',
+  path: '/customers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductIndexRoute = ProductIndexRouteImport.update({
+  id: '/product/',
+  path: '/product/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
+  id: '/solutions/$slug',
+  path: '/solutions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/demo': typeof DemoRoute
+  '/enterprise': typeof EnterpriseRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/try': typeof TryRoute
+  '/customers/$slug': typeof CustomersSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
+  '/customers/': typeof CustomersIndexRoute
+  '/product/': typeof ProductIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demo': typeof DemoRoute
+  '/enterprise': typeof EnterpriseRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/try': typeof TryRoute
+  '/customers/$slug': typeof CustomersSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
+  '/customers': typeof CustomersIndexRoute
+  '/product': typeof ProductIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/demo': typeof DemoRoute
+  '/enterprise': typeof EnterpriseRoute
+  '/login': typeof LoginRoute
+  '/pricing': typeof PricingRoute
+  '/try': typeof TryRoute
+  '/customers/$slug': typeof CustomersSlugRoute
+  '/product/$slug': typeof ProductSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
+  '/customers/': typeof CustomersIndexRoute
+  '/product/': typeof ProductIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/demo'
+    | '/enterprise'
+    | '/login'
+    | '/pricing'
+    | '/try'
+    | '/customers/$slug'
+    | '/product/$slug'
+    | '/solutions/$slug'
+    | '/customers/'
+    | '/product/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/demo'
+    | '/enterprise'
+    | '/login'
+    | '/pricing'
+    | '/try'
+    | '/customers/$slug'
+    | '/product/$slug'
+    | '/solutions/$slug'
+    | '/customers'
+    | '/product'
+  id:
+    | '__root__'
+    | '/'
+    | '/demo'
+    | '/enterprise'
+    | '/login'
+    | '/pricing'
+    | '/try'
+    | '/customers/$slug'
+    | '/product/$slug'
+    | '/solutions/$slug'
+    | '/customers/'
+    | '/product/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DemoRoute: typeof DemoRoute
+  EnterpriseRoute: typeof EnterpriseRoute
+  LoginRoute: typeof LoginRoute
+  PricingRoute: typeof PricingRoute
+  TryRoute: typeof TryRoute
+  CustomersSlugRoute: typeof CustomersSlugRoute
+  ProductSlugRoute: typeof ProductSlugRoute
+  SolutionsSlugRoute: typeof SolutionsSlugRoute
+  CustomersIndexRoute: typeof CustomersIndexRoute
+  ProductIndexRoute: typeof ProductIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enterprise': {
+      id: '/enterprise'
+      path: '/enterprise'
+      fullPath: '/enterprise'
+      preLoaderRoute: typeof EnterpriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/try': {
+      id: '/try'
+      path: '/try'
+      fullPath: '/try'
+      preLoaderRoute: typeof TryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customers/': {
+      id: '/customers/'
+      path: '/customers'
+      fullPath: '/customers/'
+      preLoaderRoute: typeof CustomersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customers/$slug': {
+      id: '/customers/$slug'
+      path: '/customers/$slug'
+      fullPath: '/customers/$slug'
+      preLoaderRoute: typeof CustomersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/': {
+      id: '/product/'
+      path: '/product'
+      fullPath: '/product/'
+      preLoaderRoute: typeof ProductIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/$slug': {
+      id: '/solutions/$slug'
+      path: '/solutions/$slug'
+      fullPath: '/solutions/$slug'
+      preLoaderRoute: typeof SolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DemoRoute: DemoRoute,
+  EnterpriseRoute: EnterpriseRoute,
+  LoginRoute: LoginRoute,
+  PricingRoute: PricingRoute,
+  TryRoute: TryRoute,
+  CustomersSlugRoute: CustomersSlugRoute,
+  ProductSlugRoute: ProductSlugRoute,
+  SolutionsSlugRoute: SolutionsSlugRoute,
+  CustomersIndexRoute: CustomersIndexRoute,
+  ProductIndexRoute: ProductIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
