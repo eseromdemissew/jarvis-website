@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChangelogRouteImport } from './routes/changelog'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as EnterpriseRouteImport } from './routes/enterprise'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TryRouteImport } from './routes/try'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CustomersIndexRouteImport } from './routes/customers/index'
 import { Route as CustomersSlugRouteImport } from './routes/customers/$slug'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsSlugRouteImport } from './routes/docs/$slug'
 import { Route as ProductIndexRouteImport } from './routes/product/index'
 import { Route as ProductSlugRouteImport } from './routes/product/$slug'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
@@ -25,6 +32,16 @@ import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -52,9 +69,24 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TryRoute = TryRouteImport.update({
   id: '/try',
   path: '/try',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CustomersIndexRoute = CustomersIndexRouteImport.update({
@@ -65,6 +97,16 @@ const CustomersIndexRoute = CustomersIndexRouteImport.update({
 const CustomersSlugRoute = CustomersSlugRouteImport.update({
   id: '/customers/$slug',
   path: '/customers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/docs/',
+  path: '/docs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsSlugRoute = DocsSlugRouteImport.update({
+  id: '/docs/$slug',
+  path: '/docs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductIndexRoute = ProductIndexRouteImport.update({
@@ -85,104 +127,153 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
+  '/community': typeof CommunityRoute
   '/demo': typeof DemoRoute
   '/download': typeof DownloadRoute
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/status': typeof StatusRoute
   '/try': typeof TryRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
+  '/docs/$slug': typeof DocsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/customers/': typeof CustomersIndexRoute
+  '/docs/': typeof DocsIndexRoute
   '/product/': typeof ProductIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
+  '/community': typeof CommunityRoute
   '/demo': typeof DemoRoute
   '/download': typeof DownloadRoute
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/status': typeof StatusRoute
   '/try': typeof TryRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
+  '/docs/$slug': typeof DocsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/customers': typeof CustomersIndexRoute
+  '/docs': typeof DocsIndexRoute
   '/product': typeof ProductIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/changelog': typeof ChangelogRoute
+  '/community': typeof CommunityRoute
   '/demo': typeof DemoRoute
   '/download': typeof DownloadRoute
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/status': typeof StatusRoute
   '/try': typeof TryRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
+  '/docs/$slug': typeof DocsSlugRoute
   '/product/$slug': typeof ProductSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/customers/': typeof CustomersIndexRoute
+  '/docs/': typeof DocsIndexRoute
   '/product/': typeof ProductIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/changelog'
+    | '/community'
     | '/demo'
     | '/download'
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/status'
     | '/try'
+    | '/blog/$slug'
     | '/customers/$slug'
+    | '/docs/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/blog/'
     | '/customers/'
+    | '/docs/'
     | '/product/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/changelog'
+    | '/community'
     | '/demo'
     | '/download'
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/status'
     | '/try'
+    | '/blog/$slug'
     | '/customers/$slug'
+    | '/docs/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/blog'
     | '/customers'
+    | '/docs'
     | '/product'
   id:
     | '__root__'
     | '/'
+    | '/changelog'
+    | '/community'
     | '/demo'
     | '/download'
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/status'
     | '/try'
+    | '/blog/$slug'
     | '/customers/$slug'
+    | '/docs/$slug'
     | '/product/$slug'
     | '/solutions/$slug'
+    | '/blog/'
     | '/customers/'
+    | '/docs/'
     | '/product/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChangelogRoute: typeof ChangelogRoute
+  CommunityRoute: typeof CommunityRoute
   DemoRoute: typeof DemoRoute
   DownloadRoute: typeof DownloadRoute
   EnterpriseRoute: typeof EnterpriseRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  StatusRoute: typeof StatusRoute
   TryRoute: typeof TryRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   CustomersSlugRoute: typeof CustomersSlugRoute
+  DocsSlugRoute: typeof DocsSlugRoute
   ProductSlugRoute: typeof ProductSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   CustomersIndexRoute: typeof CustomersIndexRoute
+  DocsIndexRoute: typeof DocsIndexRoute
   ProductIndexRoute: typeof ProductIndexRoute
 }
 
@@ -193,6 +284,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -230,11 +335,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/try': {
       id: '/try'
       path: '/try'
       fullPath: '/try'
       preLoaderRoute: typeof TryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/customers/': {
@@ -249,6 +375,20 @@ declare module '@tanstack/react-router' {
       path: '/customers/$slug'
       fullPath: '/customers/$slug'
       preLoaderRoute: typeof CustomersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/docs'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/$slug': {
+      id: '/docs/$slug'
+      path: '/docs/$slug'
+      fullPath: '/docs/$slug'
+      preLoaderRoute: typeof DocsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/product/': {
@@ -277,16 +417,23 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChangelogRoute: ChangelogRoute,
+  CommunityRoute: CommunityRoute,
   DemoRoute: DemoRoute,
   DownloadRoute: DownloadRoute,
   EnterpriseRoute: EnterpriseRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  StatusRoute: StatusRoute,
   TryRoute: TryRoute,
+  BlogSlugRoute: BlogSlugRoute,
   CustomersSlugRoute: CustomersSlugRoute,
+  DocsSlugRoute: DocsSlugRoute,
   ProductSlugRoute: ProductSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   CustomersIndexRoute: CustomersIndexRoute,
+  DocsIndexRoute: DocsIndexRoute,
   ProductIndexRoute: ProductIndexRoute,
 }
 export const routeTree = rootRouteImport
