@@ -54,7 +54,9 @@ function DownloadPage() {
             <Link to="/try">Create a free account</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/docs/quickstart">Read the quickstart</Link>
+            <Link to="/docs/$slug" params={{ slug: "quickstart" }}>
+              Read the quickstart
+            </Link>
           </Button>
         </div>
       </PageHeader>

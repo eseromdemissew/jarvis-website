@@ -172,7 +172,8 @@ function UseCases() {
                 ))}
               </ul>
               <Link
-                to="/product/desktop"
+                to="/product/$slug"
+                params={{ slug: "desktop" }}
                 className="mt-5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
               >
                 Learn more <ArrowRight className="size-3.5" />

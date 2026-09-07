@@ -17,7 +17,10 @@ import { Route as DownloadRouteImport } from './routes/download'
 import { Route as EnterpriseRouteImport } from './routes/enterprise'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacyChoicesRouteImport } from './routes/privacy-choices'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TryRouteImport } from './routes/try'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -69,9 +72,24 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyChoicesRoute = PrivacyChoicesRouteImport.update({
+  id: '/privacy-choices',
+  path: '/privacy-choices',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TryRoute = TryRouteImport.update({
@@ -134,7 +152,10 @@ export interface FileRoutesByFullPath {
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/privacy-choices': typeof PrivacyChoicesRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/try': typeof TryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
@@ -155,7 +176,10 @@ export interface FileRoutesByTo {
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/privacy-choices': typeof PrivacyChoicesRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/try': typeof TryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
@@ -177,7 +201,10 @@ export interface FileRoutesById {
   '/enterprise': typeof EnterpriseRoute
   '/login': typeof LoginRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
+  '/privacy-choices': typeof PrivacyChoicesRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/try': typeof TryRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/customers/$slug': typeof CustomersSlugRoute
@@ -200,7 +227,10 @@ export interface FileRouteTypes {
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/privacy'
+    | '/privacy-choices'
     | '/status'
+    | '/terms'
     | '/try'
     | '/blog/$slug'
     | '/customers/$slug'
@@ -221,7 +251,10 @@ export interface FileRouteTypes {
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/privacy'
+    | '/privacy-choices'
     | '/status'
+    | '/terms'
     | '/try'
     | '/blog/$slug'
     | '/customers/$slug'
@@ -242,7 +275,10 @@ export interface FileRouteTypes {
     | '/enterprise'
     | '/login'
     | '/pricing'
+    | '/privacy'
+    | '/privacy-choices'
     | '/status'
+    | '/terms'
     | '/try'
     | '/blog/$slug'
     | '/customers/$slug'
@@ -264,7 +300,10 @@ export interface RootRouteChildren {
   EnterpriseRoute: typeof EnterpriseRoute
   LoginRoute: typeof LoginRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
+  PrivacyChoicesRoute: typeof PrivacyChoicesRoute
   StatusRoute: typeof StatusRoute
+  TermsRoute: typeof TermsRoute
   TryRoute: typeof TryRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CustomersSlugRoute: typeof CustomersSlugRoute
@@ -335,11 +374,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-choices': {
+      id: '/privacy-choices'
+      path: '/privacy-choices'
+      fullPath: '/privacy-choices'
+      preLoaderRoute: typeof PrivacyChoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/status': {
       id: '/status'
       path: '/status'
       fullPath: '/status'
       preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/try': {
@@ -424,7 +484,10 @@ const rootRouteChildren: RootRouteChildren = {
   EnterpriseRoute: EnterpriseRoute,
   LoginRoute: LoginRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
+  PrivacyChoicesRoute: PrivacyChoicesRoute,
   StatusRoute: StatusRoute,
+  TermsRoute: TermsRoute,
   TryRoute: TryRoute,
   BlogSlugRoute: BlogSlugRoute,
   CustomersSlugRoute: CustomersSlugRoute,

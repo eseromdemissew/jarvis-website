@@ -82,7 +82,7 @@ function PrivacyChoicesPage() {
                 </div>
                 <Switch
                   id={c.id}
-                  checked={values[c.id]}
+                  checked={values[c.id] ?? false}
                   onCheckedChange={(v) => {
                     setValues((prev) => ({ ...prev, [c.id]: v }));
                     setSaved(false);
