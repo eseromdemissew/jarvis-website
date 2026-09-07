@@ -101,7 +101,7 @@ function DownloadPage() {
         </div>
       </section>
 
-      <section className="container-page py-16">
+      <section id="get-the-link" className="container-page scroll-mt-24 py-16">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <Reveal>
             <h2 className="text-2xl font-semibold sm:text-3xl">
