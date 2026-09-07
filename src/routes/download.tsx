@@ -54,7 +54,9 @@ function DownloadPage() {
             <Link to="/try">Create a free account</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/docs/quickstart">Read the quickstart</Link>
+            <Link to="/docs/$slug" params={{ slug: "quickstart" }}>
+              Read the quickstart
+            </Link>
           </Button>
         </div>
       </PageHeader>
@@ -82,11 +84,9 @@ function DownloadPage() {
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <Button asChild size="sm">
-                      <a href={d.file} download>
-                        Download for {d.label}
-                      </a>
-                    </Button>
+                     <Button asChild size="sm">
+                       <a href="#get-the-link">Download for {d.label}</a>
+                     </Button>
                     <span className="text-xs text-muted-foreground">
                       v{d.version} · {d.released}
                     </span>
@@ -101,7 +101,7 @@ function DownloadPage() {
         </div>
       </section>
 
-      <section className="container-page py-16">
+      <section id="get-the-link" className="container-page scroll-mt-24 py-16">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <Reveal>
             <h2 className="text-2xl font-semibold sm:text-3xl">
