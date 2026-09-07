@@ -3,7 +3,12 @@
  * PLACEHOLDER: uptime figures and community counts are illustrative.
  */
 
-export type DocSection = { heading: string; body: string; bullets?: string[] };
+export type DocSection = {
+  heading: string;
+  body: string;
+  bullets?: string[];
+  code?: { language: string; content: string };
+};
 
 export type DocArticle = {
   slug: string;
