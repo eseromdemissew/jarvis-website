@@ -84,11 +84,9 @@ function DownloadPage() {
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <Button asChild size="sm">
-                      <a href={d.file} download>
-                        Download for {d.label}
-                      </a>
-                    </Button>
+                     <Button asChild size="sm">
+                       <a href="#get-the-link">Download for {d.label}</a>
+                     </Button>
                     <span className="text-xs text-muted-foreground">
                       v{d.version} · {d.released}
                     </span>
