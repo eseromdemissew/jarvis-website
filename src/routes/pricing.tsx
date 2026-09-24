@@ -15,17 +15,14 @@ import { PRICING_TIERS, COMPARISON_ROWS, PRICING_FAQ } from "@/content/site-data
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing — Jarvis AI assistant plans" },
+      { title: "Pricing — Jarvis is free for everyone, $0" },
       {
         name: "description",
         content:
-          "Free, Pro, Family and Enterprise plans for Jarvis. Compare devices, tasks, memory, offline mode, SSO and support side by side.",
+          "Jarvis has no pricing. Every premium feature is free for everyone at $0 — no card, no trial, no limits.",
       },
-      { property: "og:title", content: "Pricing — Jarvis AI assistant plans" },
-      {
-        property: "og:description",
-        content: "Compare Jarvis Free, Pro, Family and Enterprise plans.",
-      },
+      { property: "og:title", content: "Pricing — Jarvis is free, $0" },
+      { property: "og:description", content: "All premium Jarvis features, free for everyone." },
     ],
   }),
   component: PricingPage,
@@ -37,10 +34,10 @@ function PricingPage() {
       <section className="container-page pt-20 pb-8 text-center">
         <Reveal>
           <p className="eyebrow">Pricing</p>
-          <h1 className="mt-2 text-4xl font-semibold sm:text-5xl">Simple plans, full autonomy</h1>
+          <h1 className="mt-2 text-4xl font-semibold sm:text-5xl">No pricing. Everything free.</h1>
           <p className="mx-auto mt-4 max-w-xl text-base/7 text-ink-soft">
-            Start free. Upgrade when you want Jarvis running the whole day, not just answering
-            questions.
+            Every premium feature is available to everyone at $0. No budget needed, no card, no
+            limits.
           </p>
         </Reveal>
       </section>
@@ -80,7 +77,7 @@ function PricingPage() {
                   className="mt-6"
                   variant={tier.highlighted ? "default" : "outline"}
                 >
-                  <Link to={tier.name === "Enterprise" ? "/demo" : "/try"}>{tier.cta}</Link>
+                  <Link to={tier.name === "Teams" ? "/contact" : "/download"}>{tier.cta}</Link>
                 </Button>
               </article>
             </Reveal>

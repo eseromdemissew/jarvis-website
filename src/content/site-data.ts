@@ -62,94 +62,74 @@ export const INTEGRATION_CATEGORIES = [
   "Reminders",
 ];
 
-export const PRICING_TIERS = [
+export const PRICING_TIERS: {
+  name: string;
+  price: string;
+  cadence: string;
+  blurb: string;
+  features: string[];
+  cta: string;
+  highlighted?: boolean;
+}[] = [
   {
-    name: "Free",
+    name: "Personal",
     price: "$0",
-    cadence: "forever",
-    blurb: "Try voice and text control on one device.",
-    features: ["1 device", "50 tasks / month", "Text & voice chat", "Community support"],
-    cta: "Get started",
+    cadence: "free forever",
+    blurb: "Every feature, on your own computer.",
+    features: ["Voice & text control", "Unlimited tasks", "Persistent memory", "Desktop automation"],
+    cta: "Download free",
   },
   {
     name: "Pro",
-    price: "$20",
-    cadence: "per month",
-    blurb: "Full autonomy on desktop, mobile and web.",
+    price: "$0",
+    cadence: "free forever",
+    blurb: "All premium features — unlocked for everyone.",
     features: [
-      "Unlimited devices",
-      "Unlimited tasks",
       "Autonomous multi-step execution",
-      "Persistent memory",
       "Coding companion mode",
-      "Priority support",
+      "Risk tiers & biometric gate",
+      "Hash-chained audit log",
+      "Direct Autonomous Mode",
+      "All 89 capabilities",
     ],
-    cta: "Try Jarvis",
+    cta: "Download free",
     highlighted: true,
   },
   {
     name: "Family",
-    price: "$35",
-    cadence: "per month",
-    blurb: "Up to 5 people, shared home & routines.",
-    features: [
-      "5 member seats",
-      "Shared smart-home control",
-      "Per-member private memory",
-      "Parental controls",
-      "Pooled usage",
-    ],
-    cta: "Start family plan",
+    price: "$0",
+    cadence: "free forever",
+    blurb: "Install on every device in your home.",
+    features: ["Windows, Linux & Android", "Smart-home control", "Private local memory", "No seat limits"],
+    cta: "Download free",
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    cadence: "annual",
-    blurb: "Controls, compliance and support at scale.",
-    features: [
-      "SSO / SCIM",
-      "Admin console",
-      "Audit logs",
-      "Local & on-prem processing",
-      "Dedicated support",
-    ],
-    cta: "Contact sales",
+    name: "Teams",
+    price: "$0",
+    cadence: "free forever",
+    blurb: "Self-host for your team at no cost.",
+    features: ["Local processing", "Audit logs", "WebSocket API", "Community support"],
+    cta: "Contact us",
   },
 ];
 
 export const COMPARISON_ROWS: { label: string; values: [string, string, string, string] }[] = [
-  { label: "Devices", values: ["1", "Unlimited", "Unlimited", "Unlimited"] },
-  { label: "Monthly tasks", values: ["50", "Unlimited", "Unlimited", "Unlimited"] },
-  { label: "Persistent memory", values: ["7 days", "Unlimited", "Unlimited", "Unlimited"] },
-  { label: "Autonomous execution", values: ["—", "Yes", "Yes", "Yes"] },
-  { label: "Smart home control", values: ["Basic", "Full", "Full + shared", "Full + shared"] },
-  { label: "Coding companion", values: ["—", "Yes", "Yes", "Yes"] },
-  { label: "Offline / local mode", values: ["—", "Yes", "Yes", "Yes"] },
-  { label: "SSO & audit logs", values: ["—", "—", "—", "Yes"] },
-  { label: "Support", values: ["Community", "Priority", "Priority", "Dedicated"] },
+  { label: "Price", values: ["$0", "$0", "$0", "$0"] },
+  { label: "Devices", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
+  { label: "Tasks", values: ["Unlimited", "Unlimited", "Unlimited", "Unlimited"] },
+  { label: "Persistent memory", values: ["Yes", "Yes", "Yes", "Yes"] },
+  { label: "Autonomous execution", values: ["Yes", "Yes", "Yes", "Yes"] },
+  { label: "Coding companion", values: ["Yes", "Yes", "Yes", "Yes"] },
+  { label: "Offline / local mode", values: ["Yes", "Yes", "Yes", "Yes"] },
+  { label: "Audit logs", values: ["Yes", "Yes", "Yes", "Yes"] },
 ];
 
 export const PRICING_FAQ = [
-  {
-    q: "Can I use Jarvis offline?",
-    a: "Yes. Pro and above can run a local model for on-device tasks; anything that needs the cloud is queued until you're back online, and everything in transit is end-to-end encrypted.",
-  },
-  {
-    q: "What counts as a task?",
-    a: "A task is one goal you hand to Jarvis, however many steps it takes. A ten-step trip booking is one task, not ten.",
-  },
-  {
-    q: "Can I switch plans later?",
-    a: "Any time. Upgrades apply immediately and are prorated; downgrades take effect at the end of the billing period.",
-  },
-  {
-    q: "Does Jarvis train on my data?",
-    a: "No. Your conversations, files and screen context are never used to train shared models. Enterprise plans can pin all processing to your own region or hardware.",
-  },
-  {
-    q: "Is there a student or non-profit discount?",
-    a: "Yes — 50% off Pro with a verified .edu address or registered non-profit documentation.",
-  },
+  { q: "Is Jarvis really free?", a: "Yes. Every feature, including everything that used to be premium, is free for everyone at $0. No card, no trial, no limits." },
+  { q: "Do I need an AI API key?", a: "No. Jarvis runs in Direct Autonomous Mode without a key. Add your own key in Settings (Ctrl+K) for richer conversational answers." },
+  { q: "Can I use Jarvis offline?", a: "Yes. Local automation, memory and system control work without internet; cloud-only features resume when you reconnect." },
+  { q: "Does Jarvis train on my data?", a: "No. Memory and logs are stored locally on your device in %LOCALAPPDATA%\\JARVIS (Windows) or your home folder (Linux)." },
+  { q: "How is Jarvis funded?", a: "Jarvis is an independent project by Eserom Demissew. The website may show ads to cover hosting costs." },
 ];
 
 export const CUSTOMERS = [
@@ -312,49 +292,58 @@ export const CHANGELOG = [
   },
 ];
 
-export const DOWNLOADS = [
+/**
+ * Installer files live in /public/downloads/ — place your real files with these exact names:
+ *   public/downloads/JARVIS-Setup.exe   (Windows)
+ *   public/downloads/install.sh         (Linux)
+ *   public/downloads/JARVIS.apk         (Android)
+ * Update `size` after uploading.
+ */
+export const DOWNLOADS: {
+  id: string;
+  label: string;
+  file: string;
+  ext: string;
+  size: string;
+  version: string;
+  requirements: string[];
+  comingSoon?: boolean;
+}[] = [
   {
     id: "windows",
     label: "Windows",
-    file: "/downloads/jarvis-setup.exe",
+    file: "/downloads/JARVIS-Setup.exe",
     ext: ".exe",
-    size: "128 MB",
-    version: "2.6.0",
-    released: "2026-09-01",
-    sha: "9f2c41ab7d6e05c3b18a4f77e2d90c5b6a3417ff0e8d2c91b74a5e6039cd1284",
-    requirements: ["Windows 10 (build 19045) or newer", "8 GB RAM", "2 GB free disk space"],
-  },
-  {
-    id: "macos",
-    label: "macOS",
-    file: "/downloads/jarvis.dmg",
-    ext: ".dmg",
-    size: "142 MB",
-    version: "2.6.0",
-    released: "2026-09-01",
-    sha: "3ac9e5710b2d84f6c07e19ab5d3f2c8460719ea2dc4b8f0516723ad9ce084bb1",
-    requirements: ["macOS 13 Ventura or newer", "Apple silicon or Intel", "2 GB free disk space"],
+    size: "Installer",
+    version: "1.0",
+    requirements: ["Windows 10 or 11 (64-bit)", "8 GB RAM recommended", "Microphone for voice control", "Installs to %LOCALAPPDATA%\\JARVIS"],
   },
   {
     id: "linux",
     label: "Linux",
-    file: "/downloads/jarvis.AppImage",
-    ext: ".AppImage",
-    size: "136 MB",
-    version: "2.6.0",
-    released: "2026-09-01",
-    sha: "c17f04d9be3a25680fd1e7c4b09a3f5216de8740aa9c3b21f5e6087d4c93ab6e",
-    requirements: ["glibc 2.31+", "X11 or Wayland", "FUSE 2 for AppImage"],
+    file: "/downloads/install.sh",
+    ext: ".sh",
+    size: "Install script",
+    version: "1.0",
+    requirements: ["Ubuntu, Debian, Fedora or Arch", "Python 3.10+", "Run: chmod +x install.sh && ./install.sh", "Optional systemd service"],
   },
   {
     id: "android",
     label: "Android",
-    file: "/downloads/jarvis.apk",
+    file: "/downloads/JARVIS.apk",
     ext: ".apk",
-    size: "74 MB",
-    version: "2.6.0",
-    released: "2026-09-01",
-    sha: "5b8e21c07af49d3610b2e5fc8d47a09361ce7f2b40a8d95e13c6027bfa4d8e70",
-    requirements: ["Android 11 or newer", "Allow install from unknown sources"],
+    size: "APK",
+    version: "1.0",
+    requirements: ["Android 8.0 or newer", "Allow install from unknown sources"],
+  },
+  {
+    id: "macos",
+    label: "macOS",
+    file: "",
+    ext: ".dmg",
+    size: "",
+    version: "—",
+    requirements: ["Native macOS build in development", "Follow the changelog for release news"],
+    comingSoon: true,
   },
 ];

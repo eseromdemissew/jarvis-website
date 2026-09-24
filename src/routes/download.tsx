@@ -72,7 +72,7 @@ function DownloadPage() {
                     <Icon className="size-5" aria-hidden="true" />
                     <h2 className="text-lg font-semibold">{d.label}</h2>
                     <span className="ml-auto text-xs text-muted-foreground">
-                      {d.ext} · {d.size}
+                      {d.comingSoon ? "Coming soon" : `${d.ext} · ${d.size}`}
                     </span>
                   </div>
                   <ul className="mt-4 space-y-1.5 text-sm text-ink-soft">
@@ -84,16 +84,19 @@ function DownloadPage() {
                     ))}
                   </ul>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                     <Button asChild size="sm">
-                       <a href="#get-the-link">Download for {d.label}</a>
-                     </Button>
-                    <span className="text-xs text-muted-foreground">
-                      v{d.version} · {d.released}
-                    </span>
+                    {d.comingSoon ? (
+                      <Button size="sm" variant="outline" disabled>
+                        Coming soon
+                      </Button>
+                    ) : (
+                      <Button asChild size="sm">
+                        <a href={d.file} download>
+                          Download for {d.label}
+                        </a>
+                      </Button>
+                    )}
+                    <span className="text-xs text-muted-foreground">v{d.version}</span>
                   </div>
-                  <p className="mt-4 truncate font-mono text-[11px] text-muted-foreground">
-                    SHA-256 {d.sha}
-                  </p>
                 </article>
               </Reveal>
             );

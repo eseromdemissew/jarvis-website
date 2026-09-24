@@ -123,10 +123,10 @@ export function Navbar() {
             <Link to="/download">Download</Link>
           </Button>
           <Link
-            to="/login"
+            to="/contact"
             className="px-2 text-sm text-ink-soft transition-colors hover:text-ink"
           >
-            Log in
+            Contact
           </Link>
           <Button asChild size="sm">
             <Link to="/try">Try Jarvis</Link>
@@ -178,8 +178,8 @@ export function Navbar() {
                 <Link to="/pricing" onClick={() => setMobileOpen(false)} className="py-1 text-sm">
                   Pricing
                 </Link>
-                <Link to="/login" onClick={() => setMobileOpen(false)} className="py-1 text-sm">
-                  Log in
+                <Link to="/contact" onClick={() => setMobileOpen(false)} className="py-1 text-sm">
+                  Contact
                 </Link>
               </div>
               <div className="flex flex-wrap gap-2">
