@@ -87,8 +87,8 @@ function TryPage() {
                 Create free account
               </Button>
               <p className="mt-4 text-xs text-muted-foreground">
-                Already have an account?{" "}
-                <Link to="/login" className="underline underline-offset-4">
+                Questions?{" "}
+                <Link to="/contact" className="underline underline-offset-4">
                   Log in
                 </Link>
               </p>

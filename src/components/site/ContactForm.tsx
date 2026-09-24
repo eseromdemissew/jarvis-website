@@ -1,26 +1,31 @@
 import { useState } from "react";
 import { z } from "zod";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2 } from "lucide-react";
+import { sendContact } from "@/lib/jarvis.functions";
 
 const schema = z.object({
-  name: z.string().min(2, "Please enter your name"),
-  email: z.string().email("Enter a valid email address"),
-  company: z.string().optional(),
-  message: z.string().min(10, "Tell us a little more (10+ characters)"),
+  name: z.string().trim().min(2, "Please enter your name").max(100),
+  email: z.string().trim().email("Enter a valid email address").max(255),
+  company: z.string().max(200).optional(),
+  message: z.string().trim().min(10, "Tell us a little more (10+ characters)").max(3000),
 });
 
 type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
 
-/** Client-side validated contact form with a mocked success state. */
+/** Contact form delivered to the developer's Telegram. */
 export function ContactForm({ heading = "Contact us" }: { heading?: string }) {
+  const send = useServerFn(sendContact);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const result = schema.safeParse(data);
@@ -33,8 +38,17 @@ export function ContactForm({ heading = "Contact us" }: { heading?: string }) {
       return;
     }
     setErrors({});
-    // PLACEHOLDER: wire to a real CRM / email endpoint before launch.
-    setSent(true);
+    setFailure(null);
+    setBusy(true);
+    try {
+      const r = await send({ data: { ...result.data, company: result.data.company || undefined } });
+      if (r.ok) setSent(true);
+      else setFailure(r.error);
+    } catch {
+      setFailure("Message could not be sent. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   if (sent) {
