@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://project--ab156091-0e2b-4a5f-a1d4-b343dc07097f.lovable.app/sitemap.xml
