@@ -1,100 +1,47 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { z } from "zod";
-import { CheckCircle2 } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/try")({
   head: () => ({
     meta: [
-      { title: "Try Jarvis free — Start in under a minute" },
-      {
-        name: "description",
-        content:
-          "Create a free Jarvis account: voice and text control on one device, 50 tasks a month, no card required.",
-      },
+      { title: "Try Jarvis free — Live demo or download" },
+      { name: "description", content: "Try Jarvis in your browser with the live demo, or download it free for Windows, Linux and Android. No account needed." },
       { property: "og:title", content: "Try Jarvis free" },
-      { property: "og:description", content: "Start free in under a minute. No card required." },
+      { property: "og:description", content: "Live browser demo or free download. No account, no card." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: TryPage,
 });
 
-const emailSchema = z.string().email("Enter a valid email address");
-
 function TryPage() {
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
-
   return (
     <SiteShell>
-      <PageHeader
-        eyebrow="Try Jarvis"
-        title="Start free, in under a minute"
-        intro="One device, 50 tasks a month, no card required. Upgrade whenever you want Jarvis running the whole day."
-      />
+      <PageHeader eyebrow="Try Jarvis" title="Start free, right now" intro="No account, no card. Every feature is free at $0." />
       <section className="container-page pb-24">
-        <Reveal className="max-w-lg">
-          {done ? (
-            <div className="rounded-2xl border border-hairline bg-surface p-8 text-center">
-              <CheckCircle2 className="mx-auto size-8 text-success" aria-hidden="true" />
-              <h2 className="mt-3 text-lg font-semibold">Check your inbox</h2>
-              <p className="mt-2 text-sm/6 text-ink-soft">
-                We've sent a sign-in link. Then grab the app for your platform.
-              </p>
-              <Button asChild className="mt-5">
-                <Link to="/download">Download Jarvis</Link>
-              </Button>
+        <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
+          <Reveal>
+            <div className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
+              <h2 className="text-lg font-semibold">Talk to Jarvis in your browser</h2>
+              <p className="mt-2 text-sm/6 text-ink-soft">Ask questions and see how Jarvis plans tasks — instantly.</p>
+              <Button asChild className="mt-5 w-full"><Link to="/demo">Open live demo</Link></Button>
             </div>
-          ) : (
-            <form
-              noValidate
-              onSubmit={(e) => {
-                e.preventDefault();
-                const value = String(new FormData(e.currentTarget).get("email") ?? "");
-                const result = emailSchema.safeParse(value);
-                if (!result.success) {
-                  setError(result.error.issues[0]?.message ?? "Invalid email");
-                  return;
-                }
-                setError(null);
-                // PLACEHOLDER: connect to real sign-up before launch.
-                setDone(true);
-              }}
-              className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8"
-            >
-              <Label htmlFor="email">Email address</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                className="mt-1.5"
-                aria-invalid={!!error}
-                aria-describedby={error ? "email-error" : undefined}
-              />
-              {error && (
-                <p id="email-error" className="mt-1 text-xs text-destructive">
-                  {error}
-                </p>
-              )}
-              <Button type="submit" className="mt-5 w-full">
-                Create free account
-              </Button>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Questions?{" "}
-                <Link to="/contact" className="underline underline-offset-4">
-                  Log in
-                </Link>
-              </p>
-            </form>
-          )}
-        </Reveal>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div className="rounded-2xl border border-hairline bg-surface p-6 sm:p-8">
+              <h2 className="text-lg font-semibold">Install the full app</h2>
+              <p className="mt-2 text-sm/6 text-ink-soft">Windows, Linux and Android. macOS coming soon.</p>
+              <Button asChild variant="outline" className="mt-5 w-full"><Link to="/download">Download free</Link></Button>
+            </div>
+          </Reveal>
+        </div>
+        <p className="mt-6 text-xs text-muted-foreground">
+          Questions? <Link to="/contact" className="underline underline-offset-4">Contact us</Link>
+        </p>
       </section>
     </SiteShell>
   );
