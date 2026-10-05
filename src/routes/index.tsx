@@ -16,10 +16,7 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { Button } from "@/components/ui/button";
-import heroApp from "@/assets/hero-app.jpg";
-import mockHome from "@/assets/mock-home.jpg";
-import mockInbox from "@/assets/mock-inbox.jpg";
-import mockMemory from "@/assets/mock-memory.jpg";
+import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
 import { TRUST_LOGOS, USE_CASES, OTHER_USES } from "@/content/site-data";
 
 export const Route = createFileRoute("/")({
@@ -95,12 +92,11 @@ function Hero() {
 
       <div ref={ref} className="mt-16">
         <motion.div style={{ y }} className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_30px_70px_-40px_oklch(0_0_0/45%)]">
-          {/* PLACEHOLDER: replace with a final captured screenshot of the shipping Jarvis desktop app. */}
           <img
-            src={heroApp}
-            alt="The Jarvis desktop app showing a conversation panel beside a running multi-step task list"
-            width={1600}
-            height={1008}
+            src={PRODUCT_SCREENSHOTS[0]?.image}
+            alt="Jarvis Voice Core desktop interface with live voice controls and operational telemetry"
+            width={1222}
+            height={768}
             className="w-full"
           />
         </motion.div>
@@ -153,10 +149,10 @@ function UseCases() {
         <Reveal className="lg:col-span-2">
           <article className="hairline-card h-full overflow-hidden">
             <img
-              src={mockHome}
-              alt="Jarvis smart home panel with room lighting, thermostat and door locks"
-              width={1200}
-              height={912}
+              src={PRODUCT_SCREENSHOTS[2]?.image}
+              alt="Jarvis Control Center with live computer telemetry and AI routing"
+              width={1222}
+              height={768}
               loading="lazy"
               className="w-full border-b border-hairline"
             />
@@ -186,10 +182,10 @@ function UseCases() {
           <Reveal delay={0.05}>
             <article className="hairline-card h-full overflow-hidden">
               <img
-                src={mockInbox}
-                alt="Jarvis inbox triage beside a weekly calendar"
-                width={1200}
-                height={912}
+                src={PRODUCT_SCREENSHOTS[1]?.image}
+                alt="Jarvis Chat Terminal showing a live conversation"
+                width={1222}
+                height={768}
                 loading="lazy"
                 className="w-full border-b border-hairline"
               />
@@ -271,9 +267,9 @@ function Bento() {
         <Reveal className="lg:col-span-3">
           <article className="hairline-card h-full overflow-hidden">
             <CrossfadeImage
-              a={mockMemory}
-              b={mockHome}
-              alt="Jarvis memory panel showing learned preferences and a daily routine"
+               a={PRODUCT_SCREENSHOTS[6]?.image ?? ""}
+               b={PRODUCT_SCREENSHOTS[5]?.image ?? ""}
+               alt="Jarvis Universal Recall and Workflow Builder interfaces"
             />
             <div className="p-7">
               <p className="eyebrow">Memory</p>
@@ -342,17 +338,17 @@ function Integrations() {
           {
             name: "Calendar & scheduling",
             body: "Finds the slot, books the room, sends the invite and reschedules when something slips.",
-            img: mockInbox,
+            img: PRODUCT_SCREENSHOTS[1]?.image ?? "",
           },
           {
             name: "Home automation hubs",
             body: "Discovers your devices, groups them by room, and builds routines from your habits.",
-            img: mockHome,
+            img: PRODUCT_SCREENSHOTS[5]?.image ?? "",
           },
           {
             name: "Notes & knowledge",
             body: "Reads your documents for context and files new notes exactly where you'd have put them.",
-            img: mockMemory,
+            img: PRODUCT_SCREENSHOTS[6]?.image ?? "",
           },
         ].map((c, i) => (
           <Reveal key={c.name} delay={i * 0.05}>
