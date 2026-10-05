@@ -4,8 +4,9 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
+import { ProductGallery } from "@/components/site/ProductGallery";
 import { PRODUCT_PAGES } from "@/content/product-data";
-import heroApp from "@/assets/hero-app.jpg";
+import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
 
 export const Route = createFileRoute("/product/")({
   head: () => ({
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/product/")({
         property: "og:description",
         content: "Desktop, mobile, CLI and API — one assistant with one memory.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ProductOverview,
@@ -53,11 +56,10 @@ function ProductOverview() {
       <section className="container-page">
         <Reveal>
           <img
-            src={heroApp}
-            alt="The Jarvis desktop app with a conversation panel and a running task list"
-            width={1600}
-            height={1008}
-            loading="lazy"
+            src={PRODUCT_SCREENSHOTS[0]?.image}
+            alt="The Jarvis Voice Core desktop interface"
+            width={1222}
+            height={768}
             className="w-full rounded-2xl border border-hairline"
           />
         </Reveal>
@@ -80,6 +82,19 @@ function ProductOverview() {
               </Link>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      <section className="container-page py-16">
+        <Reveal>
+          <p className="eyebrow">Inside the app</p>
+          <h2 className="mt-2 max-w-2xl text-2xl font-semibold sm:text-3xl">Every command surface, shown for real</h2>
+          <p className="mt-3 max-w-2xl text-sm/6 text-ink-soft">
+            Explore the working desktop interface—from voice and chat to workflows, audit logs and local settings.
+          </p>
+        </Reveal>
+        <div className="mt-8">
+          <ProductGallery />
         </div>
       </section>
 

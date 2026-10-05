@@ -9,5 +9,6 @@
 - [ ] Add developer attribution, About, Contact, Disclaimer, legal, sitemap, robots, and ad-readiness essentials.
 - [ ] Upgrade docs navigation, code samples, search, and cross-links without changing the visual system.
 - [ ] Add screenshot replacement guidance for all current product images.
+- [x] Replace placeholder mockups with the supplied Jarvis product screenshots and add a complete interface gallery.
 - [ ] Add AdSense only after publisher details are provided; avoid aggressive placements before approval.
 - [ ] Verify key pages and central user flows on desktop and mobile.

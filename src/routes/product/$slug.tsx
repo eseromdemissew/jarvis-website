@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { PRODUCT_PAGES } from "@/content/product-data";
-import heroApp from "@/assets/hero-app.jpg";
+import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
 
 export const Route = createFileRoute("/product/$slug")({
   loader: ({ params }) => {
@@ -19,6 +19,8 @@ export const Route = createFileRoute("/product/$slug")({
           { name: "description", content: loaderData.intro },
           { property: "og:title", content: `${loaderData.eyebrow} — ${loaderData.title}` },
           { property: "og:description", content: loaderData.intro },
+           { property: "og:type", content: "website" },
+           { name: "twitter:card", content: "summary_large_image" },
         ]
       : [],
   }),
@@ -27,6 +29,14 @@ export const Route = createFileRoute("/product/$slug")({
 
 function ProductDetail() {
   const page = Route.useLoaderData();
+  const screenshot =
+    page.slug === "cli"
+      ? PRODUCT_SCREENSHOTS[3]
+      : page.slug === "api"
+        ? PRODUCT_SCREENSHOTS[4]
+        : page.slug === "mobile"
+          ? PRODUCT_SCREENSHOTS[7]
+          : PRODUCT_SCREENSHOTS[5];
   return (
     <SiteShell>
       <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
@@ -34,10 +44,10 @@ function ProductDetail() {
       <section className="container-page">
         <Reveal>
           <img
-            src={heroApp}
-            alt={`${page.eyebrow} interface`}
-            width={1600}
-            height={1008}
+            src={screenshot?.image}
+            alt={screenshot?.alt ?? `${page.eyebrow} interface`}
+            width={1222}
+            height={768}
             loading="lazy"
             className="w-full rounded-2xl border border-hairline"
           />

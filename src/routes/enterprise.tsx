@@ -5,36 +5,37 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { ContactForm } from "@/components/site/ContactForm";
+import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
 
 export const Route = createFileRoute("/enterprise")({
   head: () => ({
     meta: [
-      { title: "Jarvis Enterprise — SSO, audit logs and admin controls" },
+      { title: "Jarvis for teams — Risk controls and audit logs" },
       {
         name: "description",
         content:
-          "Deploy Jarvis across your organisation with SSO and SCIM, an admin console, audit logging, regional or on-prem processing and dedicated support.",
+          "Run Jarvis with clear risk tiers, approval controls, local model fallback and a visible execution audit trail.",
       },
       { property: "og:title", content: "Jarvis Enterprise" },
       {
         property: "og:description",
-        content: "SSO, admin console, audit logs, compliance and dedicated support.",
+        content: "Risk tiers, approval controls, local processing and a visible execution audit trail.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: EnterprisePage,
 });
 
 const PILLARS = [
-  { Icon: KeyRound, title: "SSO & SCIM", body: "SAML and OIDC with automated provisioning and de-provisioning." },
-  { Icon: LayoutDashboard, title: "Admin console", body: "Seats, permissions, skill allow-lists, spend caps and usage in one view." },
-  { Icon: ScrollText, title: "Audit logging", body: "Every action, approval and data access recorded and exportable to your SIEM." },
-  { Icon: Server, title: "Regional & on-prem", body: "Pin processing to a region or run inference on your own hardware." },
-  { Icon: ShieldCheck, title: "Data protection", body: "End-to-end encryption, no training on customer data, configurable retention." },
-  { Icon: Headset, title: "Dedicated support", body: "Named contact, onboarding help and a 99.9% uptime commitment." },
+  { Icon: KeyRound, title: "Four risk tiers", body: "T0 read-only tasks through T3 destructive actions, with explicit approval where risk increases." },
+  { Icon: LayoutDashboard, title: "Live control center", body: "Computer telemetry, active AI routing and autonomy settings remain visible in one view." },
+  { Icon: ScrollText, title: "Audit logging", body: "Tool activity, outcome and assigned safety tier are preserved in a readable execution trail." },
+  { Icon: Server, title: "Cloud and local routing", body: "Use Gemini in the cloud with a configured local Ollama fallback." },
+  { Icon: ShieldCheck, title: "Controlled autonomy", body: "Direct Autonomous Mode stays governed by the same tiered action policy and audit trail." },
+  { Icon: Headset, title: "Deployment support", body: "Contact the Jarvis developer directly for deployment and environment guidance." },
 ];
-
-const COMPLIANCE = ["SOC 2 Type II", "ISO 27001", "GDPR", "HIPAA ready", "CCPA"];
 
 function EnterprisePage() {
   return (
@@ -60,19 +61,15 @@ function EnterprisePage() {
       </section>
 
       <section className="container-page py-10">
-        <Reveal className="rounded-2xl bg-muted p-8">
-          <p className="eyebrow">Compliance</p>
-          <ul className="mt-4 flex flex-wrap gap-3">
-            {/* PLACEHOLDER: swap text badges for the certified compliance marks once issued. */}
-            {COMPLIANCE.map((c) => (
-              <li
-                key={c}
-                className="rounded-full border border-hairline bg-surface px-4 py-1.5 text-sm"
-              >
-                {c}
-              </li>
-            ))}
-          </ul>
+        <Reveal>
+          <img
+            src={PRODUCT_SCREENSHOTS[4]?.image}
+            alt={PRODUCT_SCREENSHOTS[4]?.alt ?? "Jarvis execution audit logs"}
+            width={1222}
+            height={768}
+            loading="lazy"
+            className="w-full rounded-2xl border border-hairline"
+          />
         </Reveal>
       </section>
 
