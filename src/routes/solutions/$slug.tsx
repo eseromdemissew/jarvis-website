@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { SOLUTION_PAGES } from "@/content/product-data";
-import mockMemory from "@/assets/mock-memory.jpg";
+import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
 
 export const Route = createFileRoute("/solutions/$slug")({
   loader: ({ params }) => {
@@ -19,6 +19,8 @@ export const Route = createFileRoute("/solutions/$slug")({
           { name: "description", content: loaderData.intro },
           { property: "og:title", content: `${loaderData.eyebrow} — Jarvis` },
           { property: "og:description", content: loaderData.intro },
+           { property: "og:type", content: "website" },
+           { name: "twitter:card", content: "summary_large_image" },
         ]
       : [],
   }),
@@ -27,6 +29,12 @@ export const Route = createFileRoute("/solutions/$slug")({
 
 function SolutionDetail() {
   const page = Route.useLoaderData();
+  const screenshot =
+    page.slug === "teams"
+      ? PRODUCT_SCREENSHOTS[4]
+      : page.slug === "families"
+        ? PRODUCT_SCREENSHOTS[5]
+        : PRODUCT_SCREENSHOTS[6];
   return (
     <SiteShell>
       <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
@@ -44,10 +52,10 @@ function SolutionDetail() {
         </Reveal>
         <Reveal delay={0.05}>
           <img
-            src={mockMemory}
-            alt="Jarvis learning routines and preferences"
-            width={1200}
-            height={912}
+            src={screenshot?.image}
+            alt={screenshot?.alt ?? "Jarvis interface"}
+            width={1222}
+            height={768}
             loading="lazy"
             className="w-full rounded-2xl border border-hairline"
           />

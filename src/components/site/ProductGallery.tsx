@@ -8,10 +8,11 @@ function GalleryItem({ item, index, onOpen }: { item: ProductScreenshot; index: 
   return (
     <Reveal delay={(index % 2) * 0.05}>
       <article className="group overflow-hidden rounded-2xl border border-hairline bg-surface">
-        <button
+        <Button
           type="button"
+          variant="ghost"
           onClick={onOpen}
-          className="relative block w-full cursor-zoom-in overflow-hidden border-b border-hairline text-left"
+          className="relative block h-auto w-full cursor-zoom-in overflow-hidden rounded-none border-b border-hairline p-0 text-left"
           aria-label={`View ${item.title} screenshot`}
         >
           <img
@@ -25,7 +26,7 @@ function GalleryItem({ item, index, onOpen }: { item: ProductScreenshot; index: 
           <span className="absolute right-3 bottom-3 grid size-9 place-items-center rounded-full border border-hairline bg-surface/90 opacity-0 shadow-card backdrop-blur-sm transition-opacity group-hover:opacity-100">
             <Expand className="size-4" aria-hidden="true" />
           </span>
-        </button>
+        </Button>
         <div className="p-5 sm:p-6">
           <h3 className="text-base font-semibold">{item.title}</h3>
           <p className="mt-2 text-sm/6 text-ink-soft">{item.description}</p>
