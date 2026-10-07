@@ -4,63 +4,15 @@
  * replaced with approved case-study content before launch.
  */
 
-export const TRUST_LOGOS = [
-  "NORTHWIND",
-  "Latimer & Co",
-  "OAKLINE",
-  "Verity Labs",
-  "HELIOSTAT",
-  "Bramble",
-];
-
 export const USE_CASES = [
-  {
-    title: "Smart home & routines",
-    body: "Lights, thermostat, locks and cameras respond to plain language — and to routines Jarvis builds from how you actually live.",
-    bullets: [
-      "One phrase runs a whole scene",
-      "Routines adapt to your schedule",
-      "Works while you're away",
-    ],
-    featured: true,
-  },
-  {
-    title: "Inbox & calendar",
-    body: "Triage mail, draft replies in your voice, and hold your calendar together without the constant back-and-forth.",
-  },
-  {
-    title: "Multi-step personal automations",
-    body: "Give Jarvis a goal. It plans the steps, runs them, and checks in only when it needs a decision from you.",
-  },
-  {
-    title: "Daily briefings",
-    body: "A short spoken or written brief each morning: what changed overnight, what needs you today.",
-  },
-  {
-    title: "Research & writing help",
-    body: "Reads documents and your screen, gathers sources, and drafts with the context of everything you've discussed.",
-  },
+  { title: "Control Center", body: "See CPU usage, RAM, free disk space and battery status alongside the active AI router and risk controls.", bullets: ["Refresh live computer telemetry", "Check cloud and local model routing", "Run quick operations or use Emergency Stop"], featured: true },
+  { title: "Chat Terminal", body: "Send typed requests, review timestamped answers and copy responses from a focused conversation." },
+  { title: "Mission Control", body: "Switch between PowerShell and Python, review command history and read output with exit-code feedback." },
+  { title: "Workflow Builder", body: "Build trigger-and-action routines such as Morning Productivity Briefing and Critical Battery Guard." },
+  { title: "Execution Audit Logs", body: "Inspect tool activity, completion status and T0–T3 risk labels in a readable action trail." },
 ];
-
-export const OTHER_USES = [
-  "File organisation",
-  "Travel planning",
-  "Shopping & returns",
-  "Health tracking",
-  "Bill reminders",
-  "Study plans",
-];
-
-export const INTEGRATION_CATEGORIES = [
-  "Calendar",
-  "Email",
-  "Smart Home",
-  "Notes",
-  "Messaging",
-  "Music",
-  "Maps",
-  "Reminders",
-];
+export const OTHER_USES = ["Voice controls", "Recall search", "AI routing", "Camera settings", "Startup preferences", "Quick operations"];
+export const INTEGRATION_CATEGORIES = ["Voice", "Chat", "Telemetry", "Terminal", "Audit", "Workflows", "Recall", "Settings"];
 
 export const PRICING_TIERS: {
   name: string;
@@ -90,7 +42,7 @@ export const PRICING_TIERS: {
       "Risk tiers & biometric gate",
       "Hash-chained audit log",
       "Direct Autonomous Mode",
-      "All 89 capabilities",
+      "All included capabilities",
     ],
     cta: "Download free",
     highlighted: true,
@@ -100,7 +52,7 @@ export const PRICING_TIERS: {
     price: "$0",
     cadence: "free forever",
     blurb: "Install on every device in your home.",
-    features: ["Windows, Linux & Android", "Smart-home control", "Private local memory", "No seat limits"],
+    features: ["Windows, Linux & Android", "Workflow Builder", "Private local memory", "No seat limits"],
     cta: "Download free",
   },
   {
@@ -125,80 +77,21 @@ export const COMPARISON_ROWS: { label: string; values: [string, string, string, 
 ];
 
 export const PRICING_FAQ = [
-  { q: "Is Jarvis really free?", a: "Yes. Every feature, including everything that used to be premium, is free for everyone at $0. No card, no trial, no limits." },
-  { q: "Do I need an AI API key?", a: "No. Jarvis runs in Direct Autonomous Mode without a key. Add your own key in Settings (Ctrl+K) for richer conversational answers." },
-  { q: "Can I use Jarvis offline?", a: "Yes. Local automation, memory and system control work without internet; cloud-only features resume when you reconnect." },
-  { q: "Does Jarvis train on my data?", a: "No. Memory and logs are stored locally on your device in %LOCALAPPDATA%\\JARVIS (Windows) or your home folder (Linux)." },
+  { q: "Is Jarvis really free?", a: "Yes. Every feature, including everything that used to be premium, is free for everyone at $0. No card or paid feature tier. Cloud AI providers may have their own costs and usage limits." },
+  { q: "Do I need an AI API key?", a: "The browser demo uses managed AI. In the installed app, configure Gemini credentials or a local Ollama model in Settings & Environment. Local capabilities depend on your configuration." },
+  { q: "Can I use Jarvis offline?", a: "A configured local Ollama model can provide a fallback when cloud AI is unavailable. Cloud AI requires internet access; local capability depends on your installed model and tools." },
+  { q: "Does Jarvis train on my data?", a: "Local recall and audit history are managed by the installed app. Requests sent to cloud AI are subject to that provider’s data policy. Do not submit secrets to the browser demo." },
   { q: "How is Jarvis funded?", a: "Jarvis is an independent project by Eserom Demissew. The website may show ads to cover hosting costs." },
 ];
 
+/** Example workflows, not customer endorsements. Preserve established links. */
 export const CUSTOMERS = [
-  {
-    slug: "northwind-studio",
-    name: "Northwind Studio",
-    person: "Ada Cheung",
-    role: "Operations Lead",
-    quote:
-      "Jarvis runs the parts of our week nobody wanted to own — scheduling, follow-ups, the daily brief.",
-    stat: "11 hrs",
-    statLabel: "saved per person each week",
-    industry: "Design studio",
-  },
-  {
-    slug: "latimer-co",
-    name: "Latimer & Co",
-    person: "Marcus Bell",
-    role: "Managing Partner",
-    quote:
-      "Client email used to eat the morning. Now the triage is done before anyone opens a laptop.",
-    stat: "62%",
-    statLabel: "less time in the inbox",
-    industry: "Professional services",
-  },
-  {
-    slug: "verity-labs",
-    name: "Verity Labs",
-    person: "Priya Raman",
-    role: "Staff Engineer",
-    quote:
-      "Coding companion mode reads the repo, runs the tests and comes back with a patch worth reviewing.",
-    stat: "3.4x",
-    statLabel: "faster bug turnaround",
-    industry: "Software",
-  },
-  {
-    slug: "heliostat",
-    name: "Heliostat",
-    person: "Jonah Frey",
-    role: "Head of IT",
-    quote:
-      "SSO, audit logs and regional processing meant security signed off in a single review.",
-    stat: "1 week",
-    statLabel: "from pilot to company-wide",
-    industry: "Energy",
-  },
-  {
-    slug: "the-okafor-family",
-    name: "The Okafor family",
-    person: "Ify Okafor",
-    role: "Family plan",
-    quote:
-      "Mornings run themselves now — lights, school runs, groceries, all of it handled quietly.",
-    stat: "5",
-    statLabel: "people on one shared assistant",
-    industry: "Home",
-  },
-  {
-    slug: "bramble",
-    name: "Bramble",
-    person: "Sofia Marin",
-    role: "Founder",
-    quote:
-      "It's the first assistant that still remembers the context of a project three weeks later.",
-    stat: "0",
-    statLabel: "dropped follow-ups this quarter",
-    industry: "Retail",
-  },
+  { slug: "northwind-studio", name: "Monitor your computer", quote: "Review system telemetry and active AI routing before starting work.", industry: "Control Center", screenshot: 2 },
+  { slug: "latimer-co", name: "Talk through a task", quote: "Keep typed requests and copyable answers in one conversation.", industry: "Chat Terminal", screenshot: 1 },
+  { slug: "verity-labs", name: "Inspect local commands", quote: "Run PowerShell or Python and review the resulting output and exit code.", industry: "Mission Control", screenshot: 3 },
+  { slug: "heliostat", name: "Review executed actions", quote: "Read the tool history, completion state and assigned risk tier.", industry: "Execution Audit Logs", screenshot: 4 },
+  { slug: "the-okafor-family", name: "Create a repeatable routine", quote: "Use trigger-and-action workflows for briefings and battery safeguards.", industry: "Workflow Builder", screenshot: 5 },
+  { slug: "bramble", name: "Find saved context", quote: "Search memories, conversations, clipboard history and documents.", industry: "Universal Recall", screenshot: 6 },
 ];
 
 export const BLOG_POSTS = [
@@ -213,84 +106,49 @@ export const BLOG_POSTS = [
   },
   {
     slug: "designing-memory-you-can-audit",
-    title: "Designing a memory you can audit",
+    title: "Searching context with Universal Recall",
     excerpt:
-      "Persistent memory only works when you can see it, edit it and delete it. Here's how ours is built.",
+      "Find saved context through the desktop recall workspace.",
     date: "2026-08-14",
     category: "Product",
     readTime: "6 min read",
   },
   {
     slug: "local-first-voice",
-    title: "Local-first voice, without the latency tax",
-    excerpt: "Running wake-word and transcription on-device while keeping the answers sharp.",
+    title: "Voice Core and Chat Terminal",
+    excerpt: "Two input surfaces for spoken interaction and typed conversations.",
     date: "2026-07-30",
     category: "Engineering",
     readTime: "9 min read",
   },
   {
     slug: "jarvis-for-families",
-    title: "What we learned putting Jarvis in 200 homes",
-    excerpt: "Shared routines are a social problem before they are a technical one.",
+    title: "Building a morning workflow",
+    excerpt: "A practical look at triggers and actions in Workflow Builder.",
     date: "2026-07-11",
     category: "Research",
     readTime: "7 min read",
   },
   {
     slug: "skills-marketplace",
-    title: "Opening the skills marketplace",
-    excerpt: "Anyone can publish a skill. Here's the review process and the sandbox behind it.",
+    title: "Understanding the Control Center",
+    excerpt: "CPU, memory, storage, power, AI routing and risk controls in one view.",
     date: "2026-06-26",
     category: "Product",
     readTime: "5 min read",
   },
   {
     slug: "screen-awareness-privacy",
-    title: "Screen awareness, on your terms",
-    excerpt: "Multi-modal context is powerful. It should also be obvious when it is switched on.",
+    title: "Risk controls and execution history",
+    excerpt: "Review T0–T3 risk tiers and inspect the execution audit trail.",
     date: "2026-06-05",
     category: "Security",
     readTime: "6 min read",
   },
 ];
 
-export const CHANGELOG = [
-  {
-    version: "2.6.0",
-    date: "2026-09-01",
-    entries: [
-      { tag: "New" as const, text: "Background tasks continue after the desktop app is closed." },
-      { tag: "New" as const, text: "Skill marketplace search filters by permission scope." },
-      { tag: "Improved" as const, text: "Voice wake-word is 40% faster on Apple silicon." },
-      { tag: "Fixed" as const, text: "Calendar conflicts across time zones no longer double-book." },
-    ],
-  },
-  {
-    version: "2.5.2",
-    date: "2026-08-19",
-    entries: [
-      { tag: "Improved" as const, text: "Memory editor now supports bulk delete." },
-      { tag: "Fixed" as const, text: "Linux AppImage tray icon rendering on Wayland." },
-    ],
-  },
-  {
-    version: "2.5.0",
-    date: "2026-08-04",
-    entries: [
-      { tag: "New" as const, text: "Coding companion can run test suites in an isolated terminal." },
-      { tag: "New" as const, text: "Android widget for quick capture." },
-      { tag: "Improved" as const, text: "Smart-home device discovery is now incremental." },
-    ],
-  },
-  {
-    version: "2.4.1",
-    date: "2026-07-16",
-    entries: [
-      { tag: "Fixed" as const, text: "Rare crash when resuming a task after sleep." },
-      { tag: "Improved" as const, text: "Offline queue retries with backoff." },
-    ],
-  },
-];
+/** No release history is published until verified by the developer. */
+export const CHANGELOG: { version: string; date: string; entries: { tag: "New" | "Improved" | "Fixed"; text: string }[] }[] = [];
 
 /**
  * Installer files live in /public/downloads/ — place your real files with these exact names:
@@ -315,7 +173,7 @@ export const DOWNLOADS: {
     file: "/downloads/JARVIS-Setup.exe",
     ext: ".exe",
     size: "Installer",
-    version: "1.0",
+    version: "",
     requirements: ["Windows 10 or 11 (64-bit)", "8 GB RAM recommended", "Microphone for voice control", "Installs to %LOCALAPPDATA%\\JARVIS"],
   },
   {
@@ -324,7 +182,7 @@ export const DOWNLOADS: {
     file: "/downloads/install.sh",
     ext: ".sh",
     size: "Install script",
-    version: "1.0",
+    version: "",
     requirements: ["Ubuntu, Debian, Fedora or Arch", "Python 3.10+", "Run: chmod +x install.sh && ./install.sh", "Optional systemd service"],
   },
   {
@@ -333,7 +191,7 @@ export const DOWNLOADS: {
     file: "/downloads/JARVIS.apk",
     ext: ".apk",
     size: "APK",
-    version: "1.0",
+    version: "",
     requirements: ["Android 8.0 or newer", "Allow install from unknown sources"],
   },
   {

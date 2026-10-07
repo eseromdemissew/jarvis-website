@@ -13,16 +13,16 @@ export const PRODUCT_PAGES: ProductPage[] = [
   {
     slug: "desktop",
     eyebrow: "Jarvis Desktop",
-    title: "Full command of your computer",
+    title: "Jarvis Desktop",
     intro:
-      "The desktop app is where Jarvis has the most reach: it opens apps, moves files, drives workflows and watches your screen when you ask it to.",
+      "Voice, chat, system telemetry, shell commands, workflows, recall and execution logs in one desktop workspace.",
     features: [
-      { title: "Opens apps and files", body: "Ask for a project and the right windows, folders and documents appear, arranged how you left them." },
-      { title: "Screen awareness", body: "Share the screen for a moment and Jarvis reads what you're looking at — with an always-visible indicator when it's on." },
-      { title: "Coding companion", body: "Reads the repo, writes and debugs code, and runs tests in an isolated terminal." },
-      { title: "Background execution", body: "Long tasks keep running when the window is closed and resume after sleep." },
-      { title: "Local processing", body: "Wake word, transcription and small tasks run on-device; nothing leaves the machine unless it must." },
-      { title: "Workflow automation", body: "Record a sequence once and Jarvis rebuilds it as a repeatable, editable routine." },
+      { title: "Voice Core & Chat Terminal", body: "Switch between voice interaction and a timestamped text conversation." },
+      { title: "Control Center", body: "Monitor CPU, RAM, free disk space and power alongside active model routing." },
+      { title: "Mission Control", body: "Run PowerShell and Python with command history and exit-code feedback." },
+      { title: "Workflow Builder", body: "Create trigger-and-action routines for repeatable local tasks." },
+      { title: "Universal Recall", body: "Search saved context, conversations, clipboard history and documents." },
+      { title: "Risk controls & audit", body: "Review T0–T3 classifications and inspect the execution history." },
     ],
     spec: [
       { label: "Available", value: "Windows" },
@@ -37,17 +37,14 @@ export const PRODUCT_PAGES: ProductPage[] = [
     intro:
       "Install Jarvis on Android for access away from your desktop. The APK is available directly from the download page.",
     features: [
-      { title: "Continuous context", body: "Every device shares one memory and one task queue." },
-      { title: "Hands-free voice", body: "Wake word, on-device transcription and spoken briefings while you drive or walk." },
-      { title: "Home control on the go", body: "Lights, locks, thermostat and cameras from the lock screen." },
-      { title: "Quick capture widget", body: "One tap to hand Jarvis a thought, a photo or a document." },
-      { title: "Daily briefings", body: "A short brief each morning and a wrap-up each evening." },
-      { title: "Offline queue", body: "Tasks captured without signal run as soon as you reconnect." },
+      { title: "Android package", body: "Jarvis is distributed as an APK rather than a claimed app-store listing." },
+      { title: "Platform-specific setup", body: "Review the Android package instructions and grant only the permissions you need." },
+      { title: "Desktop reference", body: "The supplied interface gallery shows the Windows desktop app. Android screens and capabilities may differ." },
     ],
     spec: [
       { label: "Platform", value: "Android" },
-      { label: "Voice", value: "On-device wake word" },
-      { label: "Sync", value: "End-to-end encrypted" },
+      { label: "Package", value: "APK" },
+      { label: "Interface", value: "Platform-specific" },
     ],
   },
   {
@@ -101,43 +98,22 @@ export type SolutionPage = {
 };
 
 export const SOLUTION_PAGES: SolutionPage[] = [
-  {
-    slug: "individuals",
-    eyebrow: "For Individuals",
-    title: "Get your evenings back",
-    intro:
-      "One assistant for the admin that fills the gaps in your day — mail, calendar, home, errands and research.",
-    points: [
-      { title: "A brief, not a backlog", body: "Wake up to what actually changed and what needs you today." },
-      { title: "Inbox that stays at zero", body: "Triage, drafts in your voice, and follow-ups that chase themselves." },
-      { title: "Home that anticipates", body: "Routines built from how you actually live, not a rules editor." },
-      { title: "Memory that lasts", body: "Preferences and past decisions carried across every conversation." },
-    ],
-  },
-  {
-    slug: "families",
-    eyebrow: "For Families",
-    title: "One household, one assistant",
-    intro:
-      "Up to five people share the home, the calendar and the shopping list — while each keeps a private memory.",
-    points: [
-      { title: "Shared routines", body: "School runs, dinners, chores and travel coordinated in one place." },
-      { title: "Private by member", body: "Everyone's conversations and memory stay their own." },
-      { title: "Parental controls", body: "Approve skills, cap spending and restrict device control per member." },
-      { title: "Pooled usage", body: "One bill, one plan, no per-person limits to police." },
-    ],
-  },
-  {
-    slug: "teams",
-    eyebrow: "For Teams",
-    title: "Delegate the work nobody owns",
-    intro:
-      "Scheduling, follow-ups, reporting and research handled consistently across the team, with the controls IT expects.",
-    points: [
-      { title: "Shared skills", body: "Publish an internal skill once and every teammate can use it." },
-      { title: "Consistent output", body: "Team-level instructions keep tone, format and process identical." },
-      { title: "Admin console", body: "Seats, permissions, spend and usage in one view." },
-      { title: "Audit logs", body: "Every action Jarvis takes is recorded and exportable." },
-    ],
-  },
+  { slug: "individuals", eyebrow: "For Individuals", title: "Keep your desktop work in view", intro: "Use conversation, local commands and recall alongside visible system status.", points: [
+    { title: "Find context", body: "Universal Recall searches saved context, conversations, clipboard history and documents." },
+    { title: "Use voice or text", body: "Voice Core and Chat Terminal provide distinct input surfaces." },
+    { title: "Monitor your machine", body: "Control Center displays CPU, RAM, free disk space and battery status." },
+    { title: "Inspect actions", body: "Execution Audit Logs keep tool activity and risk labels visible." },
+  ] },
+  { slug: "families", eyebrow: "For Families", title: "Repeat useful routines on your computer", intro: "Jarvis is free to use. Build local routines without implying shared accounts or household administration.", points: [
+    { title: "Morning Productivity Briefing", body: "The supplied Workflow Builder includes a briefing routine with triggers and actions." },
+    { title: "Critical Battery Guard", body: "A battery safeguard is shown alongside the morning routine." },
+    { title: "Local preferences", body: "Configure identity, AI routing, peripherals and startup on each installation." },
+    { title: "Visible safeguards", body: "Review approval rules and stop execution from the desktop controls." },
+  ] },
+  { slug: "teams", eyebrow: "For Teams", title: "Make local execution inspectable", intro: "Review terminal output, risk classifications and execution history. No SSO or shared admin service is claimed.", points: [
+    { title: "Risk classifications", body: "T0–T3 labels make action risk visible." },
+    { title: "Audit trail", body: "Inspect tool activity, completion state and hash-chain integrity." },
+    { title: "Command output", body: "Read PowerShell or Python results and exit codes in Mission Control." },
+    { title: "Deployment questions", body: "Contact Eserom Demissew about your environment and setup." },
+  ] },
 ];
