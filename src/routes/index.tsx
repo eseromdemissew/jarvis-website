@@ -3,21 +3,14 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import {
   ArrowRight,
-  CalendarDays,
-  Home,
-  Mail,
-  MapPin,
-  Music,
-  NotebookPen,
-  Bell,
-  MessageSquare,
+  Activity, Mic, Terminal, ShieldCheck, Workflow, Search, Settings, MessageSquare,
 } from "lucide-react";
 import { SiteShell } from "@/components/site/SiteShell";
 import { Reveal } from "@/components/site/Reveal";
 import { ClosingCta } from "@/components/site/ClosingCta";
 import { Button } from "@/components/ui/button";
 import { PRODUCT_SCREENSHOTS } from "@/content/product-gallery";
-import { TRUST_LOGOS, USE_CASES, OTHER_USES } from "@/content/site-data";
+import { USE_CASES, OTHER_USES } from "@/content/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,28 +19,28 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Jarvis is a personal AI assistant for desktop and phone: voice and text control, autonomous multi-step tasks, smart home, inbox and calendar, with memory that lasts.",
+          "Explore Jarvis Voice Core, Chat Terminal, system telemetry, PowerShell and Python, workflows, Universal Recall and audited risk controls.",
       },
       { property: "og:title", content: "Jarvis — Your AI desktop assistant" },
       {
         property: "og:description",
         content:
-          "Give Jarvis a goal and it plans, acts and reports back — across your desktop, your phone and the tools you already use.",
+          "Voice, chat, local commands, workflows and a visible execution trail in one desktop assistant.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: PRODUCT_SCREENSHOTS[0]?.image ?? "" },
+      { name: "twitter:image", content: PRODUCT_SCREENSHOTS[0]?.image ?? "" },
     ],
   }),
   component: HomePage,
 });
 
 const CATEGORY_ICONS = [
-  { label: "Calendar", Icon: CalendarDays },
-  { label: "Email", Icon: Mail },
-  { label: "Smart Home", Icon: Home },
-  { label: "Notes", Icon: NotebookPen },
-  { label: "Messaging", Icon: MessageSquare },
-  { label: "Music", Icon: Music },
-  { label: "Maps", Icon: MapPin },
-  { label: "Reminders", Icon: Bell },
+  { label: "Voice Core", Icon: Mic }, { label: "Chat Terminal", Icon: MessageSquare },
+  { label: "Control Center", Icon: Activity }, { label: "Mission Control", Icon: Terminal },
+  { label: "Audit Logs", Icon: ShieldCheck }, { label: "Workflows", Icon: Workflow },
+  { label: "Universal Recall", Icon: Search }, { label: "Settings", Icon: Settings },
 ];
 
 function Hero() {
@@ -73,8 +66,8 @@ function Hero() {
         transition={{ duration: 0.6, delay: 0.08 }}
         className="mx-auto mt-5 max-w-xl text-base/7 text-ink-soft"
       >
-        Speak or type. Jarvis plans the steps, runs them across your apps and devices, and
-        remembers everything you've agreed on.
+        Speak or type. Monitor your computer, run local commands, build repeatable workflows
+        and inspect the actions Jarvis takes.
       </motion.p>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
@@ -86,12 +79,12 @@ function Hero() {
           <Link to="/try">Try Jarvis</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
-          <Link to="/demo">Contact sales</Link>
+          <Link to="/demo">Talk to Jarvis</Link>
         </Button>
       </motion.div>
 
       <div ref={ref} className="mt-16">
-        <motion.div style={{ y }} className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-[0_30px_70px_-40px_oklch(0_0_0/45%)]">
+        <motion.div style={{ y }} className="overflow-hidden rounded-2xl border border-hairline bg-surface shadow-lift">
           <img
             src={PRODUCT_SCREENSHOTS[0]?.image}
             alt="Jarvis Voice Core desktop interface with live voice controls and operational telemetry"
@@ -106,30 +99,13 @@ function Hero() {
 }
 
 function TrustStrip() {
-  return (
-    <section className="container-page py-14">
-      <Reveal className="text-center">
-        <p className="eyebrow">People trust Jarvis to run their day</p>
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-          {/* PLACEHOLDER: generic wordmarks — swap for approved customer logos before launch. */}
-          {TRUST_LOGOS.map((logo) => (
-            <li
-              key={logo}
-              className="text-sm font-semibold tracking-wide text-muted-foreground uppercase"
-            >
-              {logo}
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/customers"
-          className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-ink underline-offset-4 hover:underline"
-        >
-          Hear from our customers <ArrowRight className="size-3.5" />
-        </Link>
-      </Reveal>
-    </section>
-  );
+  return <section className="container-page py-14"><Reveal className="text-center">
+    <p className="eyebrow">One desktop workspace</p>
+    <ul className="mt-6 flex flex-wrap justify-center gap-x-10 gap-y-4">
+      {["Voice & chat", "System telemetry", "Local commands", "T0–T3 risk controls"].map(label => <li key={label} className="text-sm font-semibold text-ink-soft">{label}</li>)}
+    </ul>
+    <Link to="/product" className="mt-6 inline-flex items-center gap-1 text-sm font-medium hover:underline">Explore the Jarvis interface <ArrowRight className="size-3.5" /></Link>
+  </Reveal></section>;
 }
 
 function UseCases() {
@@ -141,7 +117,7 @@ function UseCases() {
       <Reveal>
         <p className="eyebrow">Use cases</p>
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold sm:text-4xl">
-          One assistant for the parts of the day that never fit anywhere
+          Your computer, under clear control
         </h2>
       </Reveal>
 
@@ -228,7 +204,7 @@ function UseCases() {
   );
 }
 
-/** Two mockups crossfading on a slow loop to imply a live product. */
+/** Two real desktop views showing recall and workflows. */
 function CrossfadeImage({
   a,
   b,
@@ -240,13 +216,13 @@ function CrossfadeImage({
 }) {
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-hairline">
-      <img src={a} alt={alt} loading="lazy" className="absolute inset-0 size-full object-cover object-top" />
+      <img src={a} alt={alt} loading="lazy" className="absolute inset-0 size-full object-contain" />
       <motion.img
         src={b}
         alt=""
         loading="lazy"
         aria-hidden="true"
-        className="absolute inset-0 size-full object-cover object-top"
+        className="absolute inset-0 size-full object-contain"
         animate={{ opacity: [0, 0, 1, 1, 0] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -258,9 +234,9 @@ function Bento() {
   return (
     <section className="container-page py-20">
       <Reveal>
-        <p className="eyebrow">Learn &amp; work together</p>
+        <p className="eyebrow">Memory &amp; automation</p>
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold sm:text-4xl">
-          It gets better the longer you use it
+          Find context. Repeat useful work.
         </h2>
       </Reveal>
       <div className="mt-10 grid gap-5 lg:grid-cols-5">
@@ -273,10 +249,10 @@ function Bento() {
             />
             <div className="p-7">
               <p className="eyebrow">Memory</p>
-              <h3 className="mt-1 text-xl font-semibold">Learns your habits &amp; routines</h3>
+              <h3 className="mt-1 text-xl font-semibold">Search your saved context</h3>
               <p className="mt-2 max-w-lg text-sm/6 text-ink-soft">
-                Preferences, people, projects and the way you like things phrased — kept in a
-                memory you can read, edit and delete at any time.
+                Universal Recall brings memories, conversations, clipboard history and local
+                documents into a single searchable workspace.
               </p>
             </div>
           </article>
@@ -284,11 +260,11 @@ function Bento() {
         <div className="grid gap-5 lg:col-span-2">
           <Reveal delay={0.05}>
             <article className="hairline-card h-full p-7">
-              <p className="eyebrow">Integrations</p>
-              <h3 className="mt-1 text-lg font-semibold">Works where you already are</h3>
+              <p className="eyebrow">AI routing</p>
+              <h3 className="mt-1 text-lg font-semibold">Cloud AI with local fallback</h3>
               <p className="mt-2 text-sm/6 text-ink-soft">
-                Message Jarvis from chat, email or your phone and it picks up the same thread it
-                had on your desktop.
+                Settings &amp; Environment brings Gemini credentials and a local Ollama service
+                together. The Control Center shows the active routing state.
               </p>
             </article>
           </Reveal>
@@ -296,11 +272,11 @@ function Bento() {
             <article className="hairline-card h-full p-7">
               <p className="eyebrow">Autonomy</p>
               <h3 className="mt-1 text-lg font-semibold">
-                Handles long-running tasks in the background
+                Automation with visible safeguards
               </h3>
               <p className="mt-2 text-sm/6 text-ink-soft">
-                Close the lid. Jarvis keeps working, pauses for approval when a step is
-                irreversible, and reports back when it's done.
+                Review T0–T3 risk classifications, approval controls and execution logs.
+                Emergency Stop remains visible in the desktop interface.
               </p>
             </article>
           </Reveal>
@@ -314,9 +290,9 @@ function Integrations() {
   return (
     <section className="container-page py-20">
       <Reveal>
-        <p className="eyebrow">Able to work with dozens of tools</p>
+        <p className="eyebrow">Inside J.A.R.V.I.S.</p>
         <h2 className="mt-2 max-w-2xl text-3xl font-semibold sm:text-4xl">
-          Connected to the things you use every day
+          Eight focused command surfaces
         </h2>
       </Reveal>
       <Reveal delay={0.05}>
@@ -336,18 +312,18 @@ function Integrations() {
       <div className="mt-6 grid gap-5 lg:grid-cols-3">
         {[
           {
-            name: "Calendar & scheduling",
-            body: "Finds the slot, books the room, sends the invite and reschedules when something slips.",
+            name: "Chat Terminal",
+            body: "Typed requests and assistant responses in a timestamped conversation with copy controls.",
             img: PRODUCT_SCREENSHOTS[1]?.image ?? "",
           },
           {
-            name: "Home automation hubs",
-            body: "Discovers your devices, groups them by room, and builds routines from your habits.",
+            name: "Workflow Builder",
+            body: "Trigger-and-action routines, including Morning Productivity Briefing and Critical Battery Guard.",
             img: PRODUCT_SCREENSHOTS[5]?.image ?? "",
           },
           {
-            name: "Notes & knowledge",
-            body: "Reads your documents for context and files new notes exactly where you'd have put them.",
+            name: "Universal Recall",
+            body: "Search across saved context, conversations, clipboard history and local documents.",
             img: PRODUCT_SCREENSHOTS[6]?.image ?? "",
           },
         ].map((c, i) => (
@@ -357,7 +333,7 @@ function Integrations() {
                 src={c.img}
                 alt={`${c.name} inside Jarvis`}
                 loading="lazy"
-                className="aspect-[16/10] w-full border-b border-hairline object-cover object-top"
+                className="aspect-[16/10] w-full border-b border-hairline object-contain"
               />
               <div className="p-6">
                 <h3 className="text-base font-semibold">{c.name}</h3>

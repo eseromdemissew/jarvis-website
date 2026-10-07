@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Align all website content with the supplied real interface and remove fabricated claims; verify navigation and gallery.
+
 - [ ] Replace invented product copy with the uploaded Jarvis documentation and complete feature catalog.
 - [ ] Build the real browser demo with secure AI access and polished answer rendering.
 - [ ] Make every premium feature free at $0 and update pricing throughout.
