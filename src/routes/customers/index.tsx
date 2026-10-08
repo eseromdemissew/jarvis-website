@@ -35,7 +35,7 @@ function CustomersPage() {
       <section className="container-page pb-16">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CUSTOMERS.map((c, i) => {
-            const shot = PRODUCT_SCREENSHOTS[c.screenshot % PRODUCT_SCREENSHOTS.length];
+            const shot = PRODUCT_SCREENSHOTS[c.screenshot % PRODUCT_SCREENSHOTS.length]!;
             return (
               <Reveal key={c.slug} delay={(i % 3) * 0.05}>
                 <Link to="/customers/$slug" params={{ slug: c.slug }} className="hairline-card flex h-full flex-col overflow-hidden">

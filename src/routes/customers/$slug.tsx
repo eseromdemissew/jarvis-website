@@ -29,7 +29,7 @@ export const Route = createFileRoute("/customers/$slug")({
 
 function CustomerStory() {
   const c = Route.useLoaderData();
-  const shot = PRODUCT_SCREENSHOTS[c.screenshot % PRODUCT_SCREENSHOTS.length];
+  const shot = PRODUCT_SCREENSHOTS[c.screenshot % PRODUCT_SCREENSHOTS.length]!;
   return (
     <SiteShell>
       <article className="container-page pt-16 pb-12">
