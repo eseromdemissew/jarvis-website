@@ -28,7 +28,9 @@ function GalleryItem({ item, index, onOpen }: { item: ProductScreenshot; index: 
           </span>
         </Button>
         <div className="p-5 sm:p-6">
-          <h3 className="text-base font-semibold">{item.title}</h3>
+          <h3 className="text-base font-semibold">
+            <a href={item.image} target="_blank" rel="noopener noreferrer" className="hover:underline">{item.title}</a>
+          </h3>
           <p className="mt-2 text-sm/6 text-ink-soft">{item.description}</p>
         </div>
       </article>
@@ -36,8 +38,16 @@ function GalleryItem({ item, index, onOpen }: { item: ProductScreenshot; index: 
   );
 }
 
+import { useEffect } from "react";
+
 export function ProductGallery({ limit }: { limit?: number }) {
   const [selected, setSelected] = useState<ProductScreenshot | null>(null);
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
   const items = typeof limit === "number" ? PRODUCT_SCREENSHOTS.slice(0, limit) : PRODUCT_SCREENSHOTS;
 
   return (
@@ -58,6 +68,7 @@ export function ProductGallery({ limit }: { limit?: number }) {
         >
           <div className="relative w-full max-w-7xl" onClick={(event) => event.stopPropagation()}>
             <img src={selected.image} alt={selected.alt} className="max-h-[86vh] w-full rounded-xl object-contain shadow-lift" />
+            <a href={selected.image} target="_blank" rel="noopener noreferrer" className="absolute top-3 left-3 rounded-md bg-surface px-3 py-1.5 text-sm font-medium shadow-card">Open full size</a>
             <Button
               type="button"
               variant="secondary"
