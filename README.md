@@ -1,31 +1,33 @@
 # J.A.R.V.I.S. Desktop
 
-J.A.R.V.I.S. is a Windows desktop assistant designed to bring voice and chat interaction, computer monitoring, local command execution, workflows, searchable context, and execution history into one workspace. This repository contains the project website and product information for the desktop app.
+J.A.R.V.I.S. is a Windows desktop assistant project exploring a more natural way to interact with a computer. The website presents the product and includes a browser-based AI chat preview; the preview cannot access or control your computer.
 
-## Download
+## Download for Windows
 
-Download the Windows desktop installer (**Windows 10 or 11, 64-bit**):
+Download the beta installer for 64-bit Windows 10 or 11:
 
-[**Download J.A.R.V.I.S. for Windows**](https://github.com/eseromdemissew/jarvis-website/releases/download/v0.1.0-beta.1/J.A.R.V.I.S_Setup.exe)
+[Download J.A.R.V.I.S. for Windows](https://github.com/eseromdemissew/jarvis-website/releases/download/v0.1.0-beta.1/J.A.R.V.I.S_Setup.exe)
 
-The installer is a beta release. Other desktop platforms are not currently offered from this download link.
+This is a beta release. The installer is for Windows desktop only; other platform downloads are not provided by this link.
 
-## About the project
+## Project overview
 
-The website introduces the J.A.R.V.I.S. desktop experience and its key areas, including:
+The J.A.R.V.I.S. desktop project brings assistant interaction and computer workflows together. The website describes areas such as:
 
-- **Voice and chat** for interacting with the assistant.
-- **Control Center** for viewing computer telemetry and AI routing.
-- **Mission Control** for running and reviewing local PowerShell or Python commands.
-- **Workflow Builder** for creating repeatable trigger-and-action routines.
-- **Universal Recall** for searching saved context.
-- **Execution history and risk controls** for reviewing assistant actions.
+- Voice and chat interaction
+- A Control Center for computer telemetry and AI routing
+- Mission Control for local command workflows
+- A Workflow Builder for repeatable routines
+- Universal Recall for searching saved context
+- Execution history and risk controls
 
-J.A.R.V.I.S. is an independent project by [Eserom Demissew](https://eserom.vercel.app). Product capabilities may evolve as the desktop app develops.
+Features may change as the desktop app develops. The browser demo is a text-only preview and does not execute commands or take actions on a visitor's device.
+
+J.A.R.V.I.S. is an independent project by [Eserom Demissew](https://eserom.vercel.app).
 
 ## Website development
 
-The website is built with React, TypeScript, Vite, and TanStack Start.
+The marketing website is built with React, TypeScript, Vite, and TanStack Start.
 
 ### Requirements
 
@@ -41,6 +43,10 @@ npm install
 npm run dev
 ```
 
+### Configure the AI demo
+
+The browser demo sends requests through a server function to the Gemini API. Set `GEMINI_API_KEY` in the server environment before starting the website. Do not put the key in client-side code or commit it to the repository. If a key has been shared publicly, revoke it and create a replacement in Google AI Studio.
+
 ### Build and lint
 
 ```sh
@@ -53,6 +59,7 @@ npm run lint
 - `src/routes/` — website pages and routes
 - `src/components/` — shared UI and site components
 - `src/content/` — product and website content
+- `src/lib/` — server functions and shared utilities
 - `public/` — static assets, branding, and screenshots
 
 ## License
