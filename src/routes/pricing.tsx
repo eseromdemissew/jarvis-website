@@ -12,6 +12,9 @@ import {
 } from "@/components/ui/accordion";
 import { PRICING_TIERS, COMPARISON_ROWS, PRICING_FAQ } from "@/content/site-data";
 
+const WINDOWS_DOWNLOAD_URL =
+  "https://github.com/eseromdemissew/jarvis-website/releases/download/v0.1.0-beta.1/J.A.R.V.I.S_Setup.exe";
+
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
@@ -77,7 +80,11 @@ function PricingPage() {
                   className="mt-6"
                   variant={tier.highlighted ? "default" : "outline"}
                 >
-                  <Link to={tier.name === "Teams" ? "/contact" : "/download"}>{tier.cta}</Link>
+                  {tier.name === "Teams" ? (
+                    <Link to="/contact">{tier.cta}</Link>
+                  ) : (
+                    <a href={WINDOWS_DOWNLOAD_URL}>{tier.cta}</a>
+                  )}
                 </Button>
               </article>
             </Reveal>
