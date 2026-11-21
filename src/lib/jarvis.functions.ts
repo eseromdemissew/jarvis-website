@@ -3,30 +3,55 @@ import { z } from "zod";
 
 const SYSTEM = `You are J.A.R.V.I.S., the AI desktop assistant created by Eserom Demissew (https://eserom.vercel.app).
 Speak with calm, witty, British-butler confidence and address the user as "sir" or "ma'am" occasionally.
-Jarvis is a desktop assistant. The current website demo is a text-only preview: it cannot access or control the visitor's computer, run commands, access files, send messages, or perform actions. Never claim that you have performed an action. Explain what the installed desktop app could do and ask the user to use the app for real device actions.
-When discussing Jarvis, describe its intended desktop capabilities accurately and avoid inventing features. The Windows installer is available from the Download page; other platform availability should be confirmed there.
-Format replies as short paragraphs with simple "- " bullet lists when useful. Do not use markdown bold, italics, asterisks, or headings.`;
+Jarvis is a desktop assistant. This website demo is a text-only AI chat preview. It cannot access or control a visitor's computer, run commands, access files, send messages, or perform actions. Never claim that you have performed an action. Explain what the desktop app could do and make clear that actual device actions must be performed in the installed app.
+Describe Jarvis and its capabilities accurately; do not invent product details. The current download is a Windows desktop beta installer. Direct users to the Download page for availability information.
+Use concise, helpful paragraphs and simple "- " bullet lists when useful. Avoid markdown headings, bold, italics, and asterisks.`;
 
-const msgSchema = z.object({
+const messageSchema = z.object({
   messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().trim().min(1).max(4000) }))
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string().trim().min(1).max(4000),
+      }),
+    )
     .min(1)
-    .max(20),
+    .max(20)
+    .refine((messages) => messages.at(-1)?.role === "user", "The last message must be from the user."),
 });
 
-const GEMINI_ENDPOINT =
+const DEFAULT_GEMINI_ENDPOINT =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent";
 
+type GeminiResponse = {
+  candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[];
+};
+
 export const askJarvis = createServerFn({ method: "POST" })
-  .inputValidator((d) => msgSchema.parse(d))
+  .inputValidator((data) => messageSchema.parse(data))
   .handler(async ({ data }) => {
-    const apiKey = process.env["GEMINI_API_KEY"];
+    // These are server-only variables. Never move the API key into browser code.
+    const apiKey = process.env["API_KEY"] ?? process.env["GEMINI_API_KEY"];
+    const configuredEndpoint = process.env["ENDPOINT__URL"] ?? DEFAULT_GEMINI_ENDPOINT;
     if (!apiKey) {
-      return { reply: "", error: "The Jarvis demo is not configured yet. Please try again later." };
+      return { reply: "", error: "The AI demo is not configured yet. Please try again later." };
     }
 
-    const endpoint = new URL(GEMINI_ENDPOINT);
-    endpoint.searchParams.set("key", apiKey);
+    let endpoint: URL;
+    try {
+      endpoint = new URL(configuredEndpoint);
+      if (
+        endpoint.protocol !== "https:" ||
+        endpoint.hostname !== "generativelanguage.googleapis.com" ||
+        !endpoint.pathname.endsWith(":generateContent")
+      ) {
+        return { reply: "", error: "The AI demo endpoint is configured incorrectly." };
+      }
+      // Always use the secret API_KEY value, regardless of a key embedded in the endpoint setting.
+      endpoint.searchParams.set("key", apiKey);
+    } catch {
+      return { reply: "", error: "The AI demo endpoint is configured incorrectly." };
+    }
 
     let response: Response;
     try {
@@ -36,45 +61,61 @@ export const askJarvis = createServerFn({ method: "POST" })
         signal: AbortSignal.timeout(30_000),
         body: JSON.stringify({
           system_instruction: { parts: [{ text: SYSTEM }] },
-          contents: data.messages.map((message) => ({
-            role: message.role === "assistant" ? "model" : "user",
-            parts: [{ text: message.content }],
+          contents: data.messages.map(({ role, content }) => ({
+            role: role === "assistant" ? "model" : "user",
+            parts: [{ text: content }],
           })),
           generationConfig: { maxOutputTokens: 2048 },
         }),
       });
     } catch (error) {
-      console.error("Gemini request failed", error instanceof Error ? error.message : "Unknown error");
+      const timedOut = error instanceof Error && error.name === "TimeoutError";
+      console.error("Gemini request failed", timedOut ? "timeout" : "network error");
       return {
         reply: "",
-        error:
-          error instanceof DOMException && error.name === "TimeoutError"
-            ? "Jarvis took too long to respond. Please try again."
-            : "Jarvis couldn't connect just now. Please try again.",
+        error: timedOut
+          ? "Jarvis took too long to respond. Please try again."
+          : "Jarvis couldn't connect just now. Please try again.",
       };
     }
 
+    let result: GeminiResponse;
+    try {
+      result = (await response.json()) as GeminiResponse;
+    } catch {
+      console.error("Gemini returned a non-JSON response", response.status);
+      return { reply: "", error: "Jarvis couldn't read the response. Please try again." };
+    }
+
     if (!response.ok) {
-      // Do not log the request URL or API key. Keep provider details out of the public response.
+      // Do not log the provider response or request URL; either could expose sensitive data.
       console.error("Gemini API returned an error", response.status);
       if (response.status === 429) {
         return { reply: "", error: "The demo is receiving too many requests. Please try again shortly." };
       }
       if (response.status === 401 || response.status === 403) {
-        return { reply: "", error: "The Jarvis demo is temporarily unavailable. Please try again later." };
+        return { reply: "", error: "The AI demo is temporarily unavailable. Please check the server API key." };
+      }
+      if (response.status === 400 || response.status === 404) {
+        return {
+          reply: "",
+          error: "The Gemini model or request is unavailable. Check ENDPOINT__URL and try again.",
+        };
       }
       return { reply: "", error: "Jarvis couldn't answer just now. Please try again." };
     }
 
-    const result = (await response.json()) as {
-      candidates?: { content?: { parts?: { text?: string }[] } }[];
-    };
-    const raw = result.candidates?.[0]?.content?.parts
+    const candidate = result.candidates?.[0];
+    const raw = candidate?.content?.parts
       ?.map((part) => part.text ?? "")
       .join("")
       .trim();
     if (!raw) {
-      return { reply: "", error: "Jarvis didn't return a response. Please try asking another way." };
+      console.error("Gemini returned no text", candidate?.finishReason ?? "no candidate");
+      return {
+        reply: "",
+        error: "Jarvis couldn't produce a text response. Please try asking another way.",
+      };
     }
 
     const reply = raw
@@ -97,7 +138,7 @@ const contactSchema = z.object({
 const GATEWAY = "https://connector-gateway.lovable.dev/telegram";
 
 export const sendContact = createServerFn({ method: "POST" })
-  .inputValidator((d) => contactSchema.parse(d))
+  .inputValidator((data) => contactSchema.parse(data))
   .handler(async ({ data }) => {
     const lk = process.env["LOVABLE_API_KEY"];
     const tk = process.env["TELEGRAM_API_KEY"];
